@@ -1,0 +1,81 @@
+state_code,state,operation_type,listings
+01,Aguascalientes,Venta,4968
+01,Aguascalientes,Renta,1690
+02,Baja California,Venta,8800
+02,Baja California,Renta,4483
+03,Baja California Sur,Venta,5372
+03,Baja California Sur,Renta,697
+04,Campeche,Venta,2120
+04,Campeche,Renta,1188
+05,Coahuila,Venta,5486
+05,Coahuila,Renta,2144
+06,Colima,Venta,2805
+06,Colima,Renta,242
+07,Chiapas,Venta,3742
+07,Chiapas,Renta,579
+08,Chihuahua,Venta,5586
+08,Chihuahua,Renta,2288
+08,Chihuahua,Venta y renta,3
+09,Ciudad de México,Venta,15540
+09,Ciudad de México,Renta,11270
+09,Ciudad de México,Venta y renta,3
+10,Durango,Venta,2824
+10,Durango,Renta,264
+11,Guanajuato,Venta,8679
+11,Guanajuato,Renta,4890
+11,Guanajuato,Venta y renta,1
+12,Guerrero,Venta,5314
+12,Guerrero,Renta,1399
+12,Guerrero,Venta y renta,8
+13,Hidalgo,Venta,5264
+13,Hidalgo,Renta,1174
+13,Hidalgo,Venta y renta,8
+14,Jalisco,Venta,13290
+14,Jalisco,Renta,8377
+14,Jalisco,Venta y renta,90
+15,Estado de México,Venta,13596
+15,Estado de México,Renta,12552
+15,Estado de México,Venta y renta,33
+16,Michoacán,Venta,7200
+16,Michoacán,Renta,1469
+17,Morelos,Venta,10185
+17,Morelos,Renta,3045
+18,Nayarit,Venta,4888
+18,Nayarit,Renta,502
+18,Nayarit,Venta y renta,1
+19,Nuevo León,Venta,14454
+19,Nuevo León,Renta,12408
+20,Oaxaca,Venta,3973
+20,Oaxaca,Renta,430
+21,Puebla,Venta,10325
+21,Puebla,Renta,5316
+21,Puebla,Venta y renta,3
+22,Querétaro,Venta,12624
+22,Querétaro,Renta,9680
+22,Querétaro,Venta y renta,39
+23,Quintana Roo,Venta,8966
+23,Quintana Roo,Renta,4587
+23,Quintana Roo,Venta y renta,1
+24,San Luis Potosí,Venta,7368
+24,San Luis Potosí,Renta,2531
+25,Sinaloa,Venta,6560
+25,Sinaloa,Renta,3032
+25,Sinaloa,Venta y renta,1
+26,Sonora,Venta,5768
+26,Sonora,Renta,3736
+27,Tabasco,Venta,2782
+27,Tabasco,Renta,1252
+28,Tamaulipas,Venta,4309
+28,Tamaulipas,Renta,1649
+29,Tlaxcala,Venta,1614
+29,Tlaxcala,Renta,225
+30,Veracruz,Venta,7980
+30,Veracruz,Renta,3387
+30,Veracruz,Venta y renta,1
+31,Yucatán,Venta,10834
+31,Yucatán,Renta,7030
+31,Yucatán,Venta y renta,2
+32,Zacatecas,Venta,799
+32,Zacatecas,Renta,66
+,Not stated,Venta,3929
+,Not stated,Renta,1630

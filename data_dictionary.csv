@@ -1,0 +1,38 @@
+column,data_type,description,non_null_pct_full_file
+id,string,"Row identifier of this copy, made by Noctivel. It is not the source's listing number, cannot be turned back into a web address and differs from the identifier of the same row in any other copy or in the full dataset.",100
+operation_type,string,"Operation: Venta (sale), Renta (rent) or 'Venta y renta' (both). Read from the listing's title; when the title does not say, the label the collection software recorded.",100
+operation_type_method,string,'title': read from the listing's title (not delivered); 'collector': the label recorded by the collection software.,100
+property_type,string,"Property type in a short common vocabulary (Casa, Casa en condominio, Departamento, Terreno, Local comercial, Oficina, Bodega / Nave industrial, Edificio, Rancho / Finca), from the category that opens the listing's title.",99.95
+property_type_source,string,"Category words that open the listing's title (e.g. Lote de terreno, Nave, Quinta).",99.95
+price_amount,float,Asking price (not a closing price) in price_currency. Left empty when the source's figure has 10 or more digits (see flag_price_removed).,99.26
+price_currency,string,MXN in every priced row: the collection software recorded no other currency (see flag_price_in_dollars). Prices are not converted.,99.26
+location_state,string,"State written in the listing's address, normalized to the 32 federal entities (15 = 'Estado de México').",98.38
+location_municipality,string,"Municipality (or Mexico City borough), official name.",81.75
+location_municipality_code,string,Five-digit INEGI code: state code + municipality code.,81.75
+location_municipality_method,string,"How the municipality was assigned: 'source_name' (the source names the municipality, or a name that the alias table in the README of the full dataset places inside a single municipality of that state). Names are compared ignoring accents, case and punctuation; there is no approximate matching.",81.75
+location_neighborhood,string,"Colonia or development as written in the listing's address, not normalized; when no municipality is recognized it can be a locality. Left empty when a rule reads it as a street, contact, sales text or business. Left empty when the value appears in fewer than 3 rows of the same state.",79.61
+location_postal_code,string,"Five-digit postal code as written in the listing's address, not verified. Left empty when the value appears in fewer than 3 rows of the same state.",29.23
+latitude,float,Latitude of the map point on the listing's page (not verified against the address). Empty where the page gave none or where the stored point had later been replaced by an approximate one.,97.64
+longitude,float,Longitude of the map point on the listing's page (not verified against the address). Empty where the page gave none or where the stored point had later been replaced by an approximate one.,97.64
+bedrooms,integer,"Bedrooms from the page's feature list or, failing that, from the description. 0 or blank is delivered empty. Left empty when the source's figure has 7 or more digits.",59.15
+bathrooms,float,"Bathrooms from the page's feature list or, failing that, from the description. 0 or blank is delivered empty. Left empty when the source's figure has 7 or more digits.",66.03
+parking_spaces,integer,"Parking spaces from the page's feature list or, failing that, read from the description with text patterns (see flag_parking_uncertain). Left empty when the source's figure has 7 or more digits.",20.03
+area_built_m2,float,"The page's size field, in square metres (on land it usually carries the lot size). The software cut figures written with a thousands separator: do not use it for large properties (see flag_area_truncated). Left empty when the source's figure has 10 or more digits.",71.72
+area_land_m2,float,"Land area in square metres, read from the description when it writes a figure followed by 'm² de terreno'. Empty otherwise. Left empty when the source's figure has 10 or more digits.",5.38
+first_collected_at,datetime,"When Noctivel's software first saved the listing (local time, Mexico). Rooms, areas and coordinates are from that read.",100
+collected_at,datetime,"When Noctivel's software last read the listing (local time, Mexico). Operation, type, price and location are from that read.",100
+flag_no_price,integer,1 when there is no price.,100
+flag_price_removed,integer,"1 when the source's price field held a figure of 10 or more digits, which was removed because it is not a credible price and may be a telephone number: price_amount and price_currency are empty on the row.",100
+flag_price_low,integer,"1 when the price is implausibly low for a total price (sale under MXN 50,000 or USD 2,500; rent, or operation not stated, under MXN 500 or USD 25): often a price per m² or a placeholder.",100
+flag_price_high,integer,"1 when the price is implausibly high: a rent over MXN 5 million or USD 250,000; a sale, or operation not stated, over USD 50 million, or of MXN 100 million (USD 5 million) or more for a house or apartment with less than 200 m² built.",100
+flag_operation_price_conflict,integer,"1 when the row says rent but the price is MXN 1,000,000 or more (or USD 50,000 or more): it may be a sale price.",100
+flag_area_anomaly,integer,"1 when an area is negative, under 5 m², or huge (built over 100,000 m², land over 10 million m²).",100
+flag_rooms_anomaly,integer,"1 when bedrooms, bathrooms or half bathrooms are negative, or over 50 on anything but a hotel or a building; or when parking spaces are negative, or over 50 on a house or apartment.",100
+flag_bedrooms_default,integer,"1 when a non-residential listing (land, office, shop, warehouse, building) carries bedrooms.",100
+flag_area_truncated,integer,"1 when the listing's description writes the area with a thousands separator and area_built_m2 holds only its last three digits (for example 250 for '1,250 m²'). Not every cut value can be detected.",100
+flag_parking_uncertain,integer,"1 when parking_spaces matches only the first number that follows the word 'cochera' in the description, which is often not a parking count.",100
+flag_price_in_dollars,integer,1 when the listing's text writes this same figure as US dollars: price_currency may be wrong.,100
+flag_no_coordinates,integer,1 when there are no coordinates.,100
+flag_coords_repeated,integer,1 when 10 or more listings of the full file share exactly the same coordinates (a development or a default map point).,100
+flag_state_unresolved,integer,1 when the published state is empty or is not one of the 32 entities.,100
+flag_repeated_content,integer,"1 when an earlier row has the same operation, type, price, areas, rooms, municipality, neighborhood and description (the description is not delivered). No row is deleted.",100
